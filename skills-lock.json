@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "mapcn": {
+      "commit": "fd8ce8f7581a80376d7a9426364edeed17c99f35",
+      "computedHash": "8abc1e1d325c361a6d41a52c78eac7cacef4561dfa9bf667dacfb899e866d0a2",
+      "skillPath": "skills/mapcn/SKILL.md",
+      "source": "AnmolSaini16/mapcn",
+      "sourceType": "github"
+    },
+    "migrate-radix-to-base": {
+      "commit": "f171c8ffcd10316e1133fc176d5c67cbe862c03c",
+      "computedHash": "7644de21e9aa533904def58c30f809ae6574c3cabc6396ab8b03dee751e8ffbe",
+      "skillPath": "skills/migrate-radix-to-base/SKILL.md",
+      "source": "shadcn-ui/ui",
+      "sourceType": "github"
+    },
+    "shadcn": {
+      "commit": "f171c8ffcd10316e1133fc176d5c67cbe862c03c",
+      "computedHash": "4dee4ec2edcaf15a52f1a9288e35695376dfebc601a942277a96fa4eb40f1ef9",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "source": "shadcn-ui/ui",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
