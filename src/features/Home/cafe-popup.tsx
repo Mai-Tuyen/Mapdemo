@@ -21,7 +21,14 @@ export function CafePopup({ cafe, routeStatus, routeSummary, onClose, onDirectio
   ].filter(Boolean)
 
   return (
-    <MapPopup longitude={cafe.longitude} latitude={cafe.latitude} onClose={onClose} closeButton offset={22}>
+    <MapPopup
+      longitude={cafe.longitude}
+      latitude={cafe.latitude}
+      onClose={onClose}
+      closeButton
+      closeOnClick={false}
+      offset={22}
+    >
       <div className='flex flex-col gap-2 pr-4'>
         <div className='flex items-start gap-2'>
           <CoffeeIcon className='text-primary mt-0.5 size-4 shrink-0' />

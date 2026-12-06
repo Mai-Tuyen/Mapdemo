@@ -972,7 +972,7 @@ function MapControls({
       },
       // Without a timeout the spec default is Infinity: a dismissed permission
       // prompt would leave the button disabled forever.
-      { timeout: 10000 },
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 },
     );
   }, [map, onLocate]);
 
@@ -2561,6 +2561,8 @@ function MapClusterLayer<
           "icon-image": pointIcon.id,
           "icon-size": pointIcon.size ?? 1,
           "icon-allow-overlap": true,
+          // Overlapping icons are drawn, but without this they are not clickable.
+          "icon-ignore-placement": true,
           "icon-anchor": "center",
         },
       });
@@ -2698,9 +2700,12 @@ function MapClusterLayer<
         features?: MapLibreGL.MapGeoJSONFeature[];
       },
     ) => {
-      if (!onPointClick || !e.features?.length) return;
+      const features = e.features?.length
+        ? e.features
+        : map.queryRenderedFeatures(e.point, { layers: [unclusteredLayerId] });
+      if (!onPointClick || !features.length) return;
 
-      const feature = e.features[0];
+      const feature = features[0];
       const coordinates = (
         feature.geometry as GeoJSON.Point
       ).coordinates.slice() as [number, number];
