@@ -2421,8 +2421,14 @@ type MapClusterLayerProps<
   clusterColors?: [string, string, string];
   /** Point count thresholds for color/size steps: [medium, large] (default: [100, 750]) */
   clusterThresholds?: [number, number];
-  /** Color for unclustered individual points (default: "#3b82f6") */
+  /** Color for unclustered individual points (default: "#3b82f6"). Ignored when `pointIcon` is set. */
   pointColor?: string;
+  /**
+   * Icon drawn for each unclustered point instead of the default circle.
+   * Memoize this object; a new image identity recreates the layer.
+   * The image is registered again after a style reload.
+   */
+  pointIcon?: MapClusterPointIcon;
   /** Callback when an unclustered point is clicked */
   onPointClick?: (
     feature: GeoJSON.Feature<GeoJSON.Point, P>,
@@ -2434,6 +2440,17 @@ type MapClusterLayerProps<
     coordinates: [number, number],
     pointCount: number,
   ) => void;
+};
+
+type MapClusterPointIcon = {
+  /** Style image id. Reused if the image is already registered. */
+  id: string;
+  /** Raster passed to `map.addImage`. */
+  image: HTMLImageElement | ImageBitmap | ImageData;
+  /** Device pixel ratio of `image` (default: 1). */
+  pixelRatio?: number;
+  /** MapLibre `icon-size` (default: 1). */
+  size?: number;
 };
 
 const DEFAULT_CLUSTER_COLORS: [string, string, string] = [
@@ -2452,6 +2469,7 @@ function MapClusterLayer<
   clusterColors = DEFAULT_CLUSTER_COLORS,
   clusterThresholds = DEFAULT_CLUSTER_THRESHOLDS,
   pointColor = "#3b82f6",
+  pointIcon,
   onPointClick,
   onClusterClick,
 }: MapClusterLayerProps<P>) {
@@ -2528,19 +2546,38 @@ function MapClusterLayer<
       },
     });
 
-    // Add unclustered point layer
-    map.addLayer({
-      id: unclusteredLayerId,
-      type: "circle",
-      source: sourceId,
-      filter: ["!", ["has", "point_count"]],
-      paint: {
-        "circle-color": pointColor,
-        "circle-radius": 5,
-        "circle-stroke-width": 2,
-        "circle-stroke-color": "#fff",
-      },
-    });
+    if (pointIcon) {
+      if (!map.hasImage(pointIcon.id)) {
+        map.addImage(pointIcon.id, pointIcon.image, {
+          pixelRatio: pointIcon.pixelRatio ?? 1,
+        });
+      }
+      map.addLayer({
+        id: unclusteredLayerId,
+        type: "symbol",
+        source: sourceId,
+        filter: ["!", ["has", "point_count"]],
+        layout: {
+          "icon-image": pointIcon.id,
+          "icon-size": pointIcon.size ?? 1,
+          "icon-allow-overlap": true,
+          "icon-anchor": "center",
+        },
+      });
+    } else {
+      map.addLayer({
+        id: unclusteredLayerId,
+        type: "circle",
+        source: sourceId,
+        filter: ["!", ["has", "point_count"]],
+        paint: {
+          "circle-color": pointColor,
+          "circle-radius": 5,
+          "circle-stroke-width": 2,
+          "circle-stroke-color": "#fff",
+        },
+      });
+    }
 
     return () => {
       try {
@@ -2554,8 +2591,9 @@ function MapClusterLayer<
         // ignore
       }
     };
+    // `data` is applied by the effect below so this one does not rebuild on every feature change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLoaded, map, sourceId]);
+  }, [isLoaded, map, sourceId, pointIcon]);
 
   // Update source data when data prop changes (only for non-URL data)
   useEffect(() => {
@@ -2598,8 +2636,12 @@ function MapClusterLayer<
       ]);
     }
 
-    // Update unclustered point layer color
-    if (map.getLayer(unclusteredLayerId) && prev.pointColor !== pointColor) {
+    // Update unclustered point layer color. Icon points are symbols and have no circle paint.
+    const unclusteredLayer = map.getLayer(unclusteredLayerId);
+    if (
+      unclusteredLayer?.type === "circle" &&
+      prev.pointColor !== pointColor
+    ) {
       map.setPaintProperty(unclusteredLayerId, "circle-color", pointColor);
     }
 
@@ -2760,4 +2802,5 @@ export type {
   MapArcProps,
   MapGeoJSONProps,
   MapClusterLayerProps,
+  MapClusterPointIcon,
 };
