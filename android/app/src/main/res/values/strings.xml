@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PhinMap</string>
+    <string name="title_activity_main">PhinMap</string>
+    <string name="package_name">vn.io.maituyen.phinmap</string>
+    <string name="custom_url_scheme">vn.io.maituyen.phinmap</string>
+</resources>
