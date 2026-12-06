@@ -878,6 +878,11 @@ type MapControlsProps = {
   className?: string;
   /** Callback with user coordinates when located */
   onLocate?: (coords: { longitude: number; latitude: number }) => void;
+  /**
+   * Last known user coordinates. When present, locate flies here immediately
+   * instead of waiting on a fresh GPS fix.
+   */
+  lastKnownLocation?: { longitude: number; latitude: number } | null;
 };
 
 const positionClasses = {
@@ -933,6 +938,7 @@ function MapControls({
   showFullscreen = false,
   className,
   onLocate,
+  lastKnownLocation,
 }: MapControlsProps) {
   const { map } = useMap();
   const [waitingForLocation, setWaitingForLocation] = useState(false);
@@ -950,31 +956,51 @@ function MapControls({
   }, [map]);
 
   const handleLocate = useCallback(() => {
+    const apply = (coords: { longitude: number; latitude: number }) => {
+      map?.flyTo({
+        center: [coords.longitude, coords.latitude],
+        zoom: 14,
+        duration: 1500,
+      });
+      onLocate?.(coords);
+      setWaitingForLocation(false);
+    };
+
+    if (lastKnownLocation) {
+      apply(lastKnownLocation);
+      return;
+    }
+
     if (!("geolocation" in navigator)) return;
     setWaitingForLocation(true);
+
+    const fail = (error: GeolocationPositionError) => {
+      console.error("Error getting location:", error);
+      setWaitingForLocation(false);
+    };
+
+    // Prefer a recent cached fix first. Fresh high-accuracy GPS can hang for a
+    // long time indoors, especially while another watchPosition is already running.
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const coords = {
+      (pos) =>
+        apply({
           longitude: pos.coords.longitude,
           latitude: pos.coords.latitude,
-        };
-        map?.flyTo({
-          center: [coords.longitude, coords.latitude],
-          zoom: 14,
-          duration: 1500,
-        });
-        onLocate?.(coords);
-        setWaitingForLocation(false);
+        }),
+      () => {
+        navigator.geolocation.getCurrentPosition(
+          (pos) =>
+            apply({
+              longitude: pos.coords.longitude,
+              latitude: pos.coords.latitude,
+            }),
+          fail,
+          { enableHighAccuracy: false, maximumAge: 120_000, timeout: 8_000 },
+        );
       },
-      (error) => {
-        console.error("Error getting location:", error);
-        setWaitingForLocation(false);
-      },
-      // Without a timeout the spec default is Infinity: a dismissed permission
-      // prompt would leave the button disabled forever.
-      { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 },
+      { enableHighAccuracy: true, maximumAge: 60_000, timeout: 8_000 },
     );
-  }, [map, onLocate]);
+  }, [map, onLocate, lastKnownLocation]);
 
   const handleFullscreen = useCallback(() => {
     const container = map?.getContainer();

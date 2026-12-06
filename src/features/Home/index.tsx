@@ -22,8 +22,8 @@ import { fetchDrivingRoute, formatRouteSummary, progressAlongRoute } from './rou
 const FALLBACK_CENTER: [number, number] = [2.3522, 48.8566]
 const GPS_OPTIONS: PositionOptions = {
   enableHighAccuracy: true,
-  maximumAge: 0,
-  timeout: 20_000
+  maximumAge: 30_000,
+  timeout: 15_000
 }
 
 function YouAreHere() {
@@ -169,9 +169,9 @@ const Home = () => {
   const trackingRoute = Boolean(route && route.length > 1)
 
   return (
-    <div className='bg-background flex h-screen w-full flex-col lg:flex-row'>
+    <div className='bg-background relative flex h-dvh w-full flex-col lg:flex-row'>
       <SideBarCoffeeList isDark={isDark} onToggleTheme={toggleTheme} />
-      <div className='relative min-h-[420px] flex-1 lg:min-h-0'>
+      <div className='relative min-h-0 flex-1'>
         <Map ref={mapRef} center={center} zoom={14} theme={theme} onViewportChange={setViewport}>
           <StopFollowOnDrag
             onDrag={() => {
@@ -184,8 +184,17 @@ const Home = () => {
             showCompass
             showLocate
             showFullscreen
+            className='max-lg:top-36'
+            lastKnownLocation={
+              userLocation
+                ? { longitude: userLocation[0], latitude: userLocation[1] }
+                : null
+            }
             onLocate={({ longitude, latitude }) => {
-              setUserLocation([longitude, latitude])
+              userPanned.current = false
+              const next: [number, number] = [longitude, latitude]
+              setUserLocation(next)
+              setCenter(next)
             }}
           />
           <CafeClusterLayer cafes={cafes} onSelect={selectCafe} />

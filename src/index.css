@@ -164,4 +164,10 @@
   .maplibregl-ctrl-attrib-button {
     @apply bg-transparent! dark:invert;
   }
+  @media (width < 64rem) {
+    .maplibregl-ctrl-bottom-right,
+    .maplibregl-ctrl-bottom-left {
+      bottom: calc(var(--mobile-sheet, 58dvh) + 0.5rem);
+    }
+  }
 }
