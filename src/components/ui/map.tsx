@@ -20,6 +20,7 @@ import {
 import { createPortal } from "react-dom";
 import { X, Minus, Plus, Locate, Maximize, Loader2 } from "lucide-react";
 
+import { readCurrentPosition } from "@/lib/location";
 import { cn } from "@/lib/utils";
 
 type MapLibreModule = typeof MapLibreGL;
@@ -971,35 +972,13 @@ function MapControls({
       return;
     }
 
-    if (!("geolocation" in navigator)) return;
     setWaitingForLocation(true);
-
-    const fail = (error: GeolocationPositionError) => {
-      console.error("Error getting location:", error);
-      setWaitingForLocation(false);
-    };
-
-    // Prefer a recent cached fix first. Fresh high-accuracy GPS can hang for a
-    // long time indoors, especially while another watchPosition is already running.
-    navigator.geolocation.getCurrentPosition(
-      (pos) =>
-        apply({
-          longitude: pos.coords.longitude,
-          latitude: pos.coords.latitude,
-        }),
-      () => {
-        navigator.geolocation.getCurrentPosition(
-          (pos) =>
-            apply({
-              longitude: pos.coords.longitude,
-              latitude: pos.coords.latitude,
-            }),
-          fail,
-          { enableHighAccuracy: false, maximumAge: 120_000, timeout: 8_000 },
-        );
-      },
-      { enableHighAccuracy: true, maximumAge: 60_000, timeout: 8_000 },
-    );
+    void readCurrentPosition()
+      .then(({ coordinates: [longitude, latitude] }) => apply({ longitude, latitude }))
+      .catch((error: unknown) => {
+        console.error("Error getting location:", error);
+        setWaitingForLocation(false);
+      });
   }, [map, onLocate, lastKnownLocation]);
 
   const handleFullscreen = useCallback(() => {

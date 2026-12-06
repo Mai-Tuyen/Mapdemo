@@ -18,13 +18,9 @@ import { fetchCafesAround, type CafePoi } from './nearby-cafes'
 import { CafeClusterLayer } from './cafe-layer'
 import { CafePopup } from './cafe-popup'
 import { fetchDrivingRoute, formatRouteSummary, progressAlongRoute } from './route'
+import { readCurrentPosition, watchLocation } from '@/lib/location'
 
 const FALLBACK_CENTER: [number, number] = [2.3522, 48.8566]
-const GPS_OPTIONS: PositionOptions = {
-  enableHighAccuracy: true,
-  maximumAge: 30_000,
-  timeout: 15_000
-}
 
 function YouAreHere() {
   return (
@@ -75,31 +71,21 @@ const Home = () => {
   const [routeSummary, setRouteSummary] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!('geolocation' in navigator)) {
-      setCenter(FALLBACK_CENTER)
-      return
-    }
-
-    const watchId = navigator.geolocation.watchPosition(
-      (position) => {
-        const accuracy = position.coords.accuracy
+    return watchLocation(
+      ({ coordinates, accuracy }) => {
         if (Number.isFinite(accuracy) && accuracy > bestAccuracy.current && accuracy > 50) return
         if (Number.isFinite(accuracy)) bestAccuracy.current = Math.min(bestAccuracy.current, accuracy)
 
-        const next: [number, number] = [position.coords.longitude, position.coords.latitude]
-        setUserLocation(next)
+        setUserLocation(coordinates)
         setCenter((current) => {
-          if (current && (userPanned.current || !movedFar(current, next))) return current
-          return next
+          if (current && (userPanned.current || !movedFar(current, coordinates))) return current
+          return coordinates
         })
       },
       () => {
         setCenter((current) => current ?? FALLBACK_CENTER)
-      },
-      GPS_OPTIONS
+      }
     )
-
-    return () => navigator.geolocation.clearWatch(watchId)
   }, [])
 
   useEffect(() => {
@@ -235,26 +221,6 @@ const Home = () => {
       </div>
     </div>
   )
-}
-
-function readCurrentPosition(): Promise<{ coordinates: [number, number]; accuracy: number }> {
-  return new Promise((resolve, reject) => {
-    if (!('geolocation' in navigator)) {
-      reject(new Error('Geolocation is not supported'))
-      return
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        resolve({
-          coordinates: [position.coords.longitude, position.coords.latitude],
-          accuracy: position.coords.accuracy
-        })
-      },
-      reject,
-      GPS_OPTIONS
-    )
-  })
 }
 
 function fitRoute(map: MapRef | null, coordinates: [number, number][]) {

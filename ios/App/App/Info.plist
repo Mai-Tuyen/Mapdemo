@@ -48,5 +48,7 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>PhinMap dùng vị trí của bạn để hiện trên bản đồ và tìm quán cà phê gần đây.</string>
 </dict>
 </plist>
