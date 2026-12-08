@@ -36,4 +36,4 @@ jobs:
             docker pull maituyen96/map-demo:v0
             docker stop prod-map-demo || true
             docker rm prod-map-demo || true
-            docker run -d -p 3002:3000 --name prod-map-demo maituyen96/map-demo:v0
+            docker run -d -p 3004:3000 --name prod-map-demo maituyen96/map-demo:v0
