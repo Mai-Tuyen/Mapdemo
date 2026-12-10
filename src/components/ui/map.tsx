@@ -2,6 +2,7 @@
 
 import type * as MapLibreGL from "maplibre-gl";
 import type { PopupOptions, MarkerOptions } from "maplibre-gl";
+import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type * as GeoJSON from "geojson";
 import {
@@ -30,11 +31,9 @@ let maplibrePromise: Promise<MapLibreModule> | null = null;
 function loadMapLibre() {
   maplibrePromise ??= import("maplibre-gl")
     .then((lib) => {
-      if (!lib.getWorkerUrl()) {
-        lib.setWorkerUrl(
-          `https://unpkg.com/maplibre-gl@${lib.getVersion()}/dist/maplibre-gl-worker.mjs`,
-        );
-      }
+      // Same-origin worker emitted by Vite. The previous unpkg URL blocked
+      // the first map frame whenever that CDN was slow.
+      lib.setWorkerUrl(maplibreWorkerUrl);
       return lib;
     })
     .catch((error) => {

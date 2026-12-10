@@ -633,6 +633,11 @@ const CafeList = ({ cafes, selectedId, onSelect, countLabel }: CafeListProps) =>
                 <img
                   src={cafe.image}
                   alt={`Không gian ${cafe.name}`}
+                  width={80}
+                  height={80}
+                  loading='lazy'
+                  decoding='async'
+                  fetchPriority='low'
                   className='border-border size-20 shrink-0 rounded border object-cover'
                 />
                 <div className='flex min-w-0 flex-1 flex-col gap-1'>
