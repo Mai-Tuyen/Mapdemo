@@ -324,7 +324,7 @@ const MobileCafeSheet = ({
   isDark,
   onToggleTheme
 }: MobileCafeSheetProps) => {
-  const [open, setOpen] = useState(true)
+  const [open, setOpen] = useState(false)
   const [container, setContainer] = useState<HTMLDivElement | null>(null)
   const navRef = useRef<HTMLDivElement>(null)
   const title = tab === 'route' ? 'Chỉ đường' : `${count} quán ${tab === 'favorites' ? 'yêu thích' : 'trong khu vực'}`
@@ -347,8 +347,11 @@ const MobileCafeSheet = ({
     }
   }, [open, panelHeight, container])
 
-  const selectTab = (value: string) => {
-    if (value === tab) return
+  const handleNavPress = (value: string) => {
+    if (value === tab) {
+      setOpen((current) => !current)
+      return
+    }
     onTabChange(value)
     setOpen(true)
   }
@@ -410,7 +413,7 @@ const MobileCafeSheet = ({
       </div>
 
       {container ? (
-        <Tabs value={tab} onValueChange={selectTab} className='pointer-events-none mt-auto gap-0'>
+        <Tabs value={tab} className='pointer-events-none mt-auto gap-0'>
           <Drawer open={open} onOpenChange={setOpen} modal={false} direction='bottom' container={container}>
             <DrawerContent
               className='dark bg-background pointer-events-auto h-[calc(var(--panel)-var(--mobile-nav,76px))] max-h-none gap-0 overflow-hidden rounded-t-[28px] p-0 shadow-xl before:hidden data-[state=closed]:pointer-events-none data-[vaul-drawer-direction=bottom]:bottom-(--mobile-nav) data-[vaul-drawer-direction=bottom]:mt-0 [&>div:first-child]:mt-2 [&>div:first-child]:h-1 [&>div:first-child]:w-10'
@@ -450,9 +453,8 @@ const MobileCafeSheet = ({
               <TabsTrigger
                 value='explore'
                 className='text-muted-foreground data-active:bg-transparent data-active:text-primary dark:data-active:bg-transparent dark:data-active:text-primary h-auto! flex-col gap-0.5 rounded-md py-1 text-[11px] font-medium'
-                onClick={() => {
-                  if (tab === 'explore') setOpen((current) => !current)
-                }}
+                onPointerDown={(event) => event.preventDefault()}
+                onClick={() => handleNavPress('explore')}
               >
                 <CompassIcon />
                 Khám phá
@@ -460,9 +462,8 @@ const MobileCafeSheet = ({
               <TabsTrigger
                 value='favorites'
                 className='text-muted-foreground data-active:bg-transparent data-active:text-primary dark:data-active:bg-transparent dark:data-active:text-primary h-auto! flex-col gap-0.5 rounded-md py-1 text-[11px] font-medium'
-                onClick={() => {
-                  if (tab === 'favorites') setOpen((current) => !current)
-                }}
+                onPointerDown={(event) => event.preventDefault()}
+                onClick={() => handleNavPress('favorites')}
               >
                 <HeartIcon />
                 Yêu thích
@@ -470,9 +471,8 @@ const MobileCafeSheet = ({
               <TabsTrigger
                 value='route'
                 className='text-muted-foreground data-active:bg-transparent data-active:text-primary dark:data-active:bg-transparent dark:data-active:text-primary h-auto! flex-col gap-0.5 rounded-md py-1 text-[11px] font-medium'
-                onClick={() => {
-                  if (tab === 'route') setOpen((current) => !current)
-                }}
+                onPointerDown={(event) => event.preventDefault()}
+                onClick={() => handleNavPress('route')}
               >
                 <RouteIcon />
                 Chỉ đường
