@@ -1,11 +1,11 @@
 import { CoffeeIcon, NavigationIcon } from 'lucide-react'
 import { MapPopup } from '@/components/ui/map'
 import { Button } from '@/components/ui/button'
-import type { CafePoi } from './nearby-cafes'
+import type { CafePoi, RouteStatus } from '../services/type'
 
 type CafePopupProps = {
   cafe: CafePoi
-  routeStatus: 'idle' | 'loading' | 'error' | 'ready'
+  routeStatus: RouteStatus
   routeSummary: string | null
   onClose: () => void
   onDirections: () => void

@@ -1,6 +1,6 @@
 import { type MapViewport } from '@/components/ui/map'
 
-export default function MapViewportComponent({ viewport }: { viewport: MapViewport }) {
+export function MapViewportReadout({ viewport }: { viewport: MapViewport }) {
   const lng = viewport?.center?.[0]?.toFixed(4)
   const lat = viewport?.center?.[1]?.toFixed(4)
   const zoom = viewport?.zoom?.toFixed(1)

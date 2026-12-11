@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import type { ColorTheme } from '@/shared/type'
 
-export type ColorTheme = 'light' | 'dark'
+export type { ColorTheme }
 
 const getInitialTheme = (): ColorTheme => {
   if (typeof document === 'undefined') return 'light'
@@ -32,6 +33,6 @@ export function useTheme() {
     theme,
     setTheme,
     toggleTheme,
-    isDark: theme === 'dark',
+    isDark: theme === 'dark'
   }
 }

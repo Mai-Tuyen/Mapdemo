@@ -1,7 +1,8 @@
 import { Capacitor } from '@capacitor/core'
 import { Geolocation, type Position } from '@capacitor/geolocation'
+import type { LngLat } from '@/shared/type'
 
-export type LngLat = [number, number]
+export type { LngLat }
 
 const LAST_CENTER_KEY = 'phinmap:last-center'
 const LAST_CENTER_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000
@@ -37,10 +38,7 @@ export function readLastCenter(): LngLat | null {
 
 export function rememberCenter(coordinates: LngLat) {
   try {
-    localStorage.setItem(
-      LAST_CENTER_KEY,
-      JSON.stringify({ lng: coordinates[0], lat: coordinates[1], at: Date.now() })
-    )
+    localStorage.setItem(LAST_CENTER_KEY, JSON.stringify({ lng: coordinates[0], lat: coordinates[1], at: Date.now() }))
   } catch {
     // Private mode and full storage can reject writes. The map still works.
   }

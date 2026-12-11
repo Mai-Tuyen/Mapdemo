@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { MapClusterLayer, type MapClusterPointIcon } from '@/components/ui/map'
-import type { CafePoi } from './nearby-cafes'
+import type { CafePoi } from '../services/type'
 
 const CAFE_ICON_ID = 'cafe-cup'
 
