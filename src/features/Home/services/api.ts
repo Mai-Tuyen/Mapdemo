@@ -32,7 +32,7 @@ export const CAFE_CATALOG: CatalogCafe[] = [
     note: 'Tầng 2 có bàn gỗ dài, ổ cắm dưới ghế, hợp ngồi code buổi chiều.',
     coords: '21.0294, 105.8471',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBwuH7yUmjxC-9OgCQpNp8rSlX57oF4Law3YyPTY20_3oID8qJQAF56eTuNS_elXYOUiLRjK-LH3d9AW3y2dWFzpVG0mXowAWvjs0hDEY0uJAQ9wcYO0JpmLmhqbX3vU-aL2Q-RBLgnsiui4-x87n9ZMrlP68yejhJK4H5HM0KLM165Vk_KmmxLqf8gdEh_adt6isQHP2vBng-6mP5RxTU7e2Up-iEtKvjBXgkjStrDylhZU0a0lg',
+      'https://plus.unsplash.com/premium_photo-1675435644687-562e8042b9db?q=80&w=749&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
     favorited: true,
     filters: ['viewport', 'quiet', 'work']
   },
@@ -45,8 +45,7 @@ export const CAFE_CATALOG: CatalogCafe[] = [
     tags: ['Rang xay', 'Ban công'],
     coords: '21.0279, 105.8492',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCAfeKJAgzA4C4a5B1tGgDPzG7krq4pUIAPkQomz-oo-j4wsy-r5yJo0qRp0aKL-7w2sNDr6J5YIx-dXV5B2Mvk8ecUhIT-Feyzq_6Zm6bGqkKneDmCGjNThiPgf1tZ-ipOy4LPlTPOcVQM6BkNcKuIScEZm0ErqbAHe33IkTiHNcNQZxKY_H7GWlwvI2Yd0o2rEXGFvevLil6ZjoMiJIHsWffNrXGw81eqeeb_2jO4hefwnjX09YGJ',
-    favorited: true,
+'https://plus.unsplash.com/premium_photo-1664970900025-1e3099ca757a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',    favorited: true,
     filters: ['viewport']
   },
   {
@@ -57,7 +56,7 @@ export const CAFE_CATALOG: CatalogCafe[] = [
     distance: '910 m',
     tags: ['Hợp làm việc', 'Mở khuya'],
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDo2mLdGTPyty04Bn7bF5oyO1T9Z5TnV12RxbVtJVB0svcgd8e0_Qd7wTsXamw8VeommWvv0_OPbdQkglPHOl-ARhriowSp9A0XEkclpJMnJTjF6hobbUfTnBzGNRHBsVHGVPUY2v7OMhVTMu0uecfCUKT4EjmLUXl_6nMzpecyAKUEVecuCstk5B8uFgfOtVyHjGWhg_FA82Hexd6avBnOa11wd9pvZvZF6k3bNYtwiKbCyWGa',
+      'https://plus.unsplash.com/premium_photo-1675435644687-562e8042b9db?q=80&w=749&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
     filters: ['viewport', 'work']
   },
   {
@@ -70,7 +69,7 @@ export const CAFE_CATALOG: CatalogCafe[] = [
     note: 'Cà phê trứng ngon, tầng 2 nhà Pháp cổ ánh sáng vàng ấm.',
     coords: '21.0261, 105.8468',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDo2mLdGTPyty04Bn7bF5oyO1T9Z5TnV12RxbVtJVB0svcgd8e0_Qd7wTsXamw8VeommWvv0_OPbdQkglPHOl-ARhriowSp9A0XEkclpJMnJTjF6hobbUfTnBzGNRHBsVHGVPUY2v7OMhVTMu0uecfCUKT4EjmLUXl_6nMzpecyAKUEVecuCstk5B8uFgfOtVyHjGWhg_FA82Hexd6avBnOa11wd9pvZvZF6k3bNYtwiKbCyWGa',
+'https://plus.unsplash.com/premium_photo-1664970900025-1e3099ca757a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',  
     favorited: true,
     filters: ['quiet']
   }
