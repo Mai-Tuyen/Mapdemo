@@ -1,6 +1,9 @@
+import { useState } from 'react'
 import { Map, MapControls, MapMarker, MapRoute, RouteMarker, RouteProgress } from '@/components/ui/map'
 import type { ColorTheme } from '@/shared/type'
 import type { HomeMapState } from '../hooks/use-home-map'
+import type { BasemapMode } from '../services/type'
+import { BasemapToggle, SATELLITE_STYLES } from './basemap-toggle'
 import { CafeClusterLayer } from './cafe-cluster-layer'
 import { CafePopup } from './cafe-popup'
 import { MapViewportReadout } from './map-viewport'
@@ -33,12 +36,20 @@ export function HomeMap({ theme, state }: HomeMapProps) {
     stopFollowing,
     onLocate
   } = state
+  const [basemap, setBasemap] = useState<BasemapMode>('map')
 
   return (
     <div className='pointer-events-auto relative min-h-0 flex-1'>
       {center ? (
         <>
-          <Map ref={mapRef} center={center} zoom={14} theme={theme} onViewportChange={setViewport}>
+          <Map
+            ref={mapRef}
+            center={center}
+            zoom={14}
+            theme={theme}
+            styles={basemap === 'satellite' ? SATELLITE_STYLES : undefined}
+            onViewportChange={setViewport}
+          >
             <RecenterMap target={center} />
             <StopFollowOnDrag onDrag={stopFollowing} />
             <MapControls
@@ -47,12 +58,13 @@ export function HomeMap({ theme, state }: HomeMapProps) {
               showCompass
               showLocate
               showFullscreen
-              className='max-lg:top-36'
+              className='top-15 max-lg:top-45'
               lastKnownLocation={userLocation ? { longitude: userLocation[0], latitude: userLocation[1] } : null}
               onLocate={({ longitude, latitude }) => {
                 onLocate(longitude, latitude)
               }}
             />
+            <BasemapToggle value={basemap} onChange={setBasemap} />
             <CafeClusterLayer cafes={cafes} onSelect={selectCafe} />
             {userLocation && !trackingRoute ? (
               <MapMarker longitude={userLocation[0]} latitude={userLocation[1]}>

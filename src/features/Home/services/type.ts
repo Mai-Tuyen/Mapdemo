@@ -52,6 +52,8 @@ export type CafeFilter = 'viewport' | 'quiet' | 'work'
 
 export type CafeTab = 'explore' | 'favorites' | 'route'
 
+export type BasemapMode = 'map' | 'satellite'
+
 export type CafeFilterOption = {
   value: CafeFilter
   label: string
