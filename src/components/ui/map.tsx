@@ -31,9 +31,9 @@ let maplibrePromise: Promise<MapLibreModule> | null = null;
 function loadMapLibre() {
   maplibrePromise ??= import("maplibre-gl")
     .then((lib) => {
-      // Same-origin worker emitted by Vite. The previous unpkg URL blocked
-      // the first map frame whenever that CDN was slow.
-      lib.setWorkerUrl(maplibreWorkerUrl);
+      // Same-origin worker emitted by Vite as .js. nginx 1.27 has no .mjs
+      // type, so the module worker was refused as application/octet-stream.
+      lib.setWorkerUrl(`${maplibreWorkerUrl}?v=js`);
       return lib;
     })
     .catch((error) => {
