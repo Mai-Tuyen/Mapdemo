@@ -1,10 +1,12 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { Link } from 'react-router'
 import {
   CoffeeIcon,
   CompassIcon,
   HeartIcon,
   LocateFixedIcon,
   MoonIcon,
+  PlaneIcon,
   RouteIcon,
   SlidersHorizontalIcon,
   SunIcon
@@ -97,6 +99,11 @@ export function MobileCafeSheet({
             placeholder='Tìm quán, phố hoặc vibe...'
             className='h-9 rounded-none border-0 bg-transparent px-1 py-0 text-sm shadow-none focus-visible:ring-0'
           />
+          <Button type='button' variant='secondary' size='icon' className='rounded-xl' asChild>
+            <Link to='/fly' aria-label='Hành trình bay 3D'>
+              <PlaneIcon />
+            </Link>
+          </Button>
           <Button
             type='button'
             variant='secondary'

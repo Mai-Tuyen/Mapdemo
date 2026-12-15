@@ -1,9 +1,11 @@
+import { Link } from 'react-router'
 import {
   CheckIcon,
   CoffeeIcon,
   CompassIcon,
   HeartIcon,
   MoonIcon,
+  PlaneIcon,
   RouteIcon,
   SearchIcon,
   SlidersHorizontalIcon,
@@ -70,6 +72,10 @@ export function SidebarCoffeeList({ isDark, onToggleTheme }: SidebarCoffeeListPr
             <div className='min-w-0'>
               <h1 className='font-heading text-xl font-semibold tracking-tight'>PhinMap</h1>
               <p className='text-muted-foreground text-xs'>Map coffee</p>
+              <Link to='/fly' className='text-primary mt-1 inline-flex items-center gap-1 text-xs font-medium'>
+                <PlaneIcon className='size-3.5' aria-hidden />
+                Hành trình bay 3D
+              </Link>
             </div>
           </div>
           <Button
